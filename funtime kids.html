@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUN TIME KIDS - Promoting Moral Understanding</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #e6e6e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        header {
+            background-color: var(--darker);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo img {
+            height: 60px;
+            animation: bounce 2s infinite;
+        }
+        
+        .logo-text {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        nav a:hover {
+            background-color: var(--primary);
+            color: var(--darker);
+            transform: scale(1.1);
+        }
+        
+        .auth-buttons button {
+            background-color: var(--secondary);
+            color: var(--darker);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 1rem;
+        }
+        
+        .auth-buttons button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--secondary);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-family: 'Fredoka One', cursive;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--light);
+        }
+        
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .bible-verse {
+            background-color: var(--darker);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: all 0.5s;
+            border-left: 5px solid var(--primary);
+            border-right: 5px solid var(--secondary);
+        }
+        
+        .bible-verse:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .bible-verse h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .verse-text {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .verse-ref {
+            font-style: italic;
+            color: var(--primary);
+        }
+        
+        .verse-video {
+            margin-top: 1.5rem;
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .content-section {
+            padding: 3rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-family: 'Fredoka One', cursive;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .content-card {
+            background-color: var(--darker);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-image iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .card-content p {
+            color: var(--light);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .play-button {
+            background-color: var(--primary);
+            color: var(--darker);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .play-button:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .testimonials {
+            background-color: var(--darker);
+            padding: 3rem 2rem;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: var(--dark);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 1rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+            text-align: right;
+        }
+        
+        .comments {
+            padding: 3rem 2rem;
+        }
+        
+        .comment-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .comment-form h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary);
+            color: var(--darker);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .comment-list {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+        
+        .comment-item {
+            background-color: var(--darker);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .comment-date {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .comment-body {
+            color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .owner-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background-color: var(--darker);
+        }
+        
+        .owner-section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .owner-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary);
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .owner-name {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .owner-title {
+            color: var(--light);
+            margin-bottom: 1.5rem;
+        }
+        
+        .owner-bio {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        footer {
+            background-color: var(--darker);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-logo {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-slogan {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--darker);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+        
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(0) translateX(20px) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-10px) translateX(-10px) rotate(-5deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://via.placeholder.com/60" alt="Fun Time Kids Logo" id="logo-img">
+            <div class="logo-text">
+                <h1>FUN TIME KIDS</h1>
+                <p>Promoting moral understanding for kids through the Word</p>
+            </div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#bible-stories">Bible Stories</a></li>
+                <li><a href="#rhymes">Rhymes</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#comments">Comments</a></li>
+            </ul>
+        </nav>
+        
+        <div class="auth-buttons">
+            <button id="signInBtn">Sign In</button>
+            <button id="signUpBtn">Sign Up</button>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="floating-icons">
+            <div class="floating-icon" style="top: 20%; left: 10%; animation-delay: 0s;">⭐</div>
+            <div class="floating-icon" style="top: 30%; left: 80%; animation-delay: 1s;">🌈</div>
+            <div class="floating-icon" style="top: 70%; left: 15%; animation-delay: 2s;">✝️</div>
+            <div class="floating-icon" style="top: 60%; left: 75%; animation-delay: 3s;">🎵</div>
+            <div class="floating-icon" style="top: 10%; left: 50%; animation-delay: 4s;">📖</div>
+        </div>
+        
+        <h2>Welcome to Fun Time Kids!</h2>
+        <p>Discover amazing Bible stories, fun rhymes, and exciting activities that teach important values and morals in a way kids love!</p>
+    </section>
+    
+    <section class="bible-verse">
+        <h3>Today's Bible Verse</h3>
+        <p class="verse-text" id="daily-verse">For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.</p>
+        <p class="verse-ref" id="verse-ref">John 3:16</p>
+        <iframe class="verse-video" src="https://youtu.be/tiOPZSlhprM?list=RDtiOPZSlhprM" allowfullscreen></iframe>
+    </section>
+    
+    <section class="content-section" id="bible-stories">
+        <h2 class="section-title">Bible Stories</h2>
+        <div class="content-grid">
+            <div class="content-card">
+                <div class="card-image">
+                    <iframe src="https://youtu.be/_vjjhMWJ2wE?rel=0" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3>Noah's Ark</h3>
+                    <p>The amazing story of Noah and how he built an ark to save his family and the animals from the great flood.</p>
+                    <a href="https://youtu.be/_vjjhMWJ2wE" class="play-button" target="_blank">Watch Story</a>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-image">
+                    <iframe src="https://youtu.be/TSEkqCXNePM?rel=0" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3>David and Goliath</h3>
+                    <p>How young David defeated the giant Goliath with faith and a sling!</p>
+                    <a href="https://youtu.be/TSEkqCXNePM" class="play-button" target="_blank">Watch Story</a>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-image">
+                    <iframe src="https://youtu.be/lfBn-Nvidto?rel=0" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3>Jonah and the Whale</h3>
+                    <p>Jonah learns an important lesson about obedience when he's swallowed by a big fish!</p>
+                    <a href="https://youtu.be/lfBn-Nvidto" class="play-button" target="_blank">Watch Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="content-section" id="rhymes">
+        <h2 class="section-title">Christian Rhymes</h2>
+        <div class="content-grid">
+            <div class="content-card">
+                <div class="card-image">
+                    <iframe src="https://youtu.be/KqghCEtlTFo?list=RDKqghCEtlTFo?rel=0" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3>Jesus Loves Me</h3>
+                    <p>The classic children's song about Jesus' love for all of us.</p>
+                    <a href="https://youtu.be/KqghCEtlTFo?list=RDKqghCEtlTFo" class="play-button" target="_blank">Watch Rhyme</a>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-image">
+                    <iframe src="https://youtu.be/0-T0NLm64Qs?list=RD0-T0NLm64Qs?rel=0" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3>This Little Light of Mine</h3>
+                    <p>A fun song about letting your light shine for Jesus!</p>
+                    <a href="https://youtu.be/0-T0NLm64Qs?list=RD0-T0NLm64Qs" class="play-button" target="_blank">Watch Rhyme</a>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-image">
+                    <iframe src="https://youtu.be/y3DjT6kS4-4?list=RDy3DjT6kS4-4?rel=0" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3>Father Abraham</h3>
+                    <p>A fun action song about Father Abraham and his many sons!</p>
+                    <a href="https://youtu.be/y3DjT6kS4-4?list=RDy3DjT6kS4-4" class="play-button" target="_blank">Watch Rhyme</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">What Parents Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">My kids love the Bible stories on Fun Time Kids! The videos are engaging and teach important values in a way they can understand.</p>
+                <p class="testimonial-author">- Sarah M.</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">The daily Bible verse has become part of our family's morning routine. Thank you for this wonderful resource!</p>
+                <p class="testimonial-author">- David K.</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">I appreciate how Fun Time Kids makes learning about God fun and interactive. My 5-year-old asks to watch the rhymes every day!</p>
+                <p class="testimonial-author">- Emily T.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="comments" id="comments">
+        <h2 class="section-title">Share Your Thoughts</h2>
+        
+        <div class="comment-form">
+            <h3>Leave a Comment</h3>
+            <form id="commentForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email (optional)</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="form-group">
+                    <label for="comment">Your Comment</label>
+                    <textarea id="comment" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Comment</button>
+            </form>
+        </div>
+        
+        <div class="comment-list" id="commentList">
+            <div class="comment-item">
+                <div class="comment-header">
+                    <span class="comment-name">James P.</span>
+                    <span class="comment-date">June 15, 2023</span>
+                </div>
+                <div class="comment-body">
+                    My kids absolutely love the David and Goliath story! They've watched it at least 10 times already.
+                </div>
+            </div>
+            
+            <div class="comment-item">
+                <div class="comment-header">
+                    <span class="comment-name">Lisa H.</span>
+                    <span class="comment-date">May 28, 2023</span>
+                </div>
+                <div class="comment-body">
+                    Thank you for creating such wholesome content for children. It's hard to find good Christian resources these days.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="owner-section">
+        <h2>About The Founder</h2>
+        <img src="https://via.placeholder.com/150" alt="Mungueconi Noel" class="owner-image">
+        <h3 class="owner-name">Mungueconi Noel</h3>
+        <p class="owner-title">Founder of Fun Time Kids</p>
+        <p class="owner-bio">
+            Mungueconi Noel created Fun Time Kids with a vision to provide children with engaging, faith-based content that teaches moral values through fun stories and songs. With a background in child education and ministry, Noel is passionate about helping children grow in their understanding of God's Word.
+        </p>
+    </section>
+    
+    <footer>
+        <div class="footer-logo">FUN TIME KIDS</div>
+        <p class="footer-slogan">Promoting moral understanding for kids through the Word</p>
+        <div class="social-links">
+            <a href="mungueconi noel"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.youtube.com/user/GeethanjaliVideos"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="copyright">&copy; 2023 Fun Time Kids. All Rights Reserved.</p>
+    </footer>
+    
+    <!-- Sign In Modal -->
+    <div class="modal" id="signInModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeSignIn">&times;</span>
+            <h2>Sign In</h2>
+            <form id="signInForm">
+                <div class="form-group">
+                    <label for="signInEmail">Email</label>
+                    <input type="email" id="signInEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signInPassword">Password</label>
+                    <input type="password" id="signInPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Sign Up Modal -->
+    <div class="modal" id="signUpModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeSignUp">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signUpForm">
+                <div class="form-group">
+                    <label for="signUpName">Full Name</label>
+                    <input type="text" id="signUpName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signUpEmail">Email</label>
+                    <input type="email" id="signUpEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signUpPassword">Password</label>
+                    <input type="password" id="signUpPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="signUpConfirm">Confirm Password</label>
+                    <input type="password" id="signUpConfirm" required>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Daily Bible Verse
+        const bibleVerses = [
+            {
+                text: "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
+                reference: "John 3:16",
+                video: "https://www.youtube.com/embed/Zeeq0qaebL4"
+            },
+            {
+                text: "I can do all things through Christ who strengthens me.",
+                reference: "Philippians 4:13",
+                video: "https://www.youtube.com/embed/8EUyqh9qD8E"
+            },
+            {
+                text: "Trust in the Lord with all your heart and lean not on your own understanding.",
+                reference: "Proverbs 3:5",
+                video: "https://www.youtube.com/embed/8EUyqh9qD8E"
+            },
+            {
+                text: "The Lord is my shepherd, I lack nothing.",
+                reference: "Psalm 23:1",
+                video: "https://www.youtube.com/embed/Zeeq0qaebL4"
+            },
+            {
+                text: "Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you.",
+                reference: "Ephesians 4:32",
+                video: "https://www.youtube.com/embed/8EUyqh9qD8E"
+            }
+        ];
+        
+        // Set daily verse
+        function setDailyVerse() {
+            const today = new Date().getDate() % bibleVerses.length;
+            const verse = bibleVerses[today];
+            
+            document.getElementById('daily-verse').textContent = verse.text;
+            document.getElementById('verse-ref').textContent = verse.reference;
+            document.querySelector('.verse-video').src = verse.video;
+        }
+        
+        // Modal functionality
+        const signInBtn = document.getElementById('signInBtn');
+        const signUpBtn = document.getElementById('signUpBtn');
+        const signInModal = document.getElementById('signInModal');
+        const signUpModal = document.getElementById('signUpModal');
+        const closeSignIn = document.getElementById('closeSignIn');
+        const closeSignUp = document.getElementById('closeSignUp');
+        
+        signInBtn.addEventListener('click', () => {
+            signInModal.style.display = 'flex';
+        });
+        
+        signUpBtn.addEventListener('click', () => {
+            signUpModal.style.display = 'flex';
+        });
+        
+        closeSignIn.addEventListener('click', () => {
+            signInModal.style.display = 'none';
+        });
+        
+        closeSignUp.addEventListener('click', () => {
+            signUpModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === signInModal) {
+                signInModal.style.display = 'none';
+            }
+            if (e.target === signUpModal) {
+                signUpModal.style.display = 'none';
+            }
+        });
+        
+        // Form submissions
+        document.getElementById('signInForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Sign in functionality will be implemented soon!');
+            signInModal.style.display = 'none';
+        });
+        
+        document.getElementById('signUpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = document.getElementById('signUpPassword').value;
+            const confirm = document.getElementById('signUpConfirm').value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            alert('Account created successfully!');
+            signUpModal.style.display = 'none';
+        });
+        
+        // Comment form
+        document.getElementById('commentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const comment = document.getElementById('comment').value;
+            const email = document.getElementById('email').value;
+            
+            const commentList = document.getElementById('commentList');
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-item';
+            
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            newComment.innerHTML = `
+                <div class="comment-header">
+                    <span class="comment-name">${name}</span>
+                    <span class="comment-date">${dateStr}</span>
+                </div>
+                <div class="comment-body">${comment}</div>
+            `;
+            
+            commentList.prepend(newComment);
+            
+            // Reset form
+            document.getElementById('commentForm').reset();
+            
+            // Show thank you message
+            alert('Thank you for your comment!');
+        });
+        
+        // Logo animation
+        const logoImg = document.getElementById('logo-img');
+        logoImg.addEventListener('mouseover', () => {
+            logoImg.style.animation = 'bounce 0.5s ease';
+        });
+        
+        logoImg.addEventListener('animationend', () => {
+            logoImg.style.animation = 'bounce 2s infinite';
+        });
+        
+        // Initialize
+        setDailyVerse();
+    </script>
+</body>
+</html>
